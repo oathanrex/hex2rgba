@@ -1,161 +1,277 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
-	"http://www.w3.org/TR/html4/strict.dtd">
+<!doctype html>
 <html lang="en">
-
 <head>
-	<meta http-equiv="Content-type" content="text/html; charset=utf-8">
-	<title>HEX 2 RGBA Color Calculator | by @Oathan Rex</title>
-	<meta name="description" content="HEX to RGBA, RGB and R G B Calculator.">
-	<meta name="keywords" content="hex, rgb, rgba, calculator, generator, converter">
-	<meta name="language" content="en">
-	<meta name="author" content="http://www.oathanrex.blogspot.com/">
-	<link rel="stylesheet" type="text/css" href="css/screen.css" media="screen" charset="utf-8">
-	<link rel="stylesheet" type="text/css" href="css/buttons.css" media="screen" charset="utf-8">
-	<link rel="stylesheet" type="text/css" href="css/vader/jquery-ui-1.8.4.custom.css" media="screen" charset="utf-8">
-	<!--[if lt IE 7]>
-	<link rel="stylesheet" type="text/css" href="css/screen_ie6.css" media="screen" charset="utf-8">
-	<![endif]-->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEX to RGBA &amp; RGBA to HEX Color Converter | CSS Opacity Calculator</title>
+  <meta name="description" content="Free bidirectional HEX to RGBA, HEXA (#RRGGBBAA), and RGBA to HEX color converter with live alpha opacity slider, checkerboard preview, HSL/OKLCH readout, and WCAG contrast check." />
+  <meta name="keywords" content="hex to rgba, rgba to hex, hex to rgba converter, rgba generator, rgba calculator, css rgba to hex, hex color with opacity, hexa converter" />
+  <meta name="author" content="Oathan Rex" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://oathanrex.github.io/hex2rgba/" />
+  <meta name="theme-color" content="#0b1114" />
 
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://oathanrex.github.io/hex2rgba/" />
+  <meta property="og:site_name" content="Oathan Rex Color Tools" />
+  <meta property="og:title" content="HEX to RGBA &amp; RGBA to HEX Color Converter" />
+  <meta property="og:description" content="Convert #RGB, #RRGGBB, #RRGGBBAA, CSS color names, and rgba() strings in real time with live opacity preview and WCAG contrast ratios." />
+  <meta property="og:image" content="https://oathanrex.github.io/hex2rgba/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HEX to RGBA &amp; RGBA to HEX Color Converter" />
+  <meta name="twitter:description" content="Instant client-side HEX, HEXA, RGB, RGBA, and HSL CSS color calculator with opacity slider and copy buttons." />
+  <meta name="twitter:image" content="https://oathanrex.github.io/hex2rgba/og-image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://oathanrex.github.io/hex2rgba/#webapp",
+        "name": "HEX to RGBA & RGBA to HEX Color Calculator",
+        "url": "https://oathanrex.github.io/hex2rgba/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "description": "Bidirectional browser-based color converter translating 3, 4, 6, and 8-digit HEX values, CSS color names, and rgba() notation with live alpha transparency preview and WCAG contrast scoring.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Oathan Rex", "url": "https://oathanrex.github.io/" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://oathanrex.github.io/hex2rgba/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I convert HEX to RGBA in CSS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Split the 6-digit hex code into Red, Green, and Blue byte pairs, convert each pair from base-16 to 0-255 decimal, and append your desired alpha opacity between 0 and 1, such as rgba(16, 185, 129, 0.75)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert RGBA back to HEX or 8-digit HEXA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste any rgb() or rgba() color into the RGBA field. Each channel is converted to two hexadecimal digits, and the alpha value (0 to 1) is scaled to 0-255 and appended as two extra hex digits for 8-digit #RRGGBBAA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does CSS support alpha opacity directly in HEX codes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Modern browsers support 4-digit (#RGBA) and 8-digit (#RRGGBBAA) hex notation as well as space-separated CSS Color 4 syntax like rgb(16 185 129 / 75%)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1114;
+      --surface: #121a20;
+      --surface-2: #18232b;
+      --border: #263541;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-ink: #06281e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+    }
+    a { color: #34d399; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 0.95rem; color: var(--fg); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.85rem; }
+    header.hero { margin: 1.5rem 0; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.2; }
+    .lead { margin: 0; color: var(--muted); max-width: 68ch; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem; margin-top: 1.5rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem;
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 0.4rem; }
+    input[type="text"], input[type="number"] {
+      width: 100%; padding: 0.65rem 0.8rem; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--fg); font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.95rem;
+    }
+    input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .row { display: flex; gap: 0.6rem; align-items: center; }
+    .channels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.9rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
+      border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.78rem;
+      font-family: ui-monospace, monospace; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .slider-wrap { margin-top: 1rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .swatch-box {
+      position: relative; height: 112px; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border);
+      background-image: linear-gradient(45deg, #27323c 25%, transparent 25%),
+        linear-gradient(-45deg, #27323c 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #27323c 75%),
+        linear-gradient(-45deg, transparent 75%, #27323c 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: #161d24;
+    }
+    .swatch-fill { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; padding: 0.75rem; }
+    .swatch-meta {
+      background: rgba(8, 12, 16, 0.72); color: #f8fafc; backdrop-filter: blur(6px);
+      padding: 0.25rem 0.55rem; border-radius: 7px; font-family: ui-monospace, monospace; font-size: 0.78rem;
+    }
+    .outputs { display: grid; gap: 0.65rem; margin-top: 1rem; }
+    .out-row {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 9px; padding: 0.45rem 0.65rem;
+    }
+    .out-tag { font-size: 0.72rem; font-weight: 700; color: var(--muted); min-width: 62px; text-transform: uppercase; }
+    .out-val { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-family: ui-monospace, monospace; font-size: 0.86rem; }
+    .copy-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      border-radius: 7px; padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: #34d399; }
+    .contrast-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; font-size: 0.8rem; color: var(--muted); }
+    .pill { background: var(--surface-2); border: 1px solid var(--border); padding: 0.28rem 0.6rem; border-radius: 999px; }
+    .error-msg { color: #fca5a5; font-size: 0.82rem; min-height: 1.2rem; margin-top: 0.4rem; }
+    section.docs { margin-top: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; }
+    h2 { margin: 1.25rem 0 0.5rem; font-size: 1.18rem; }
+    h2:first-child { margin-top: 0; }
+    details { border-top: 1px solid var(--border); padding: 0.75rem 0; }
+    summary { font-weight: 600; cursor: pointer; }
+    footer { margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem; color: var(--muted); font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+  </style>
 </head>
-<body id="glowna">
-	<div id="all">
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="https://oathanrex.github.io/">Oathan Rex / Color Utilities</a>
+      <div class="nav-links">
+        <a href="https://oathanrex.github.io/projects.html">All Tools</a>
+        <a href="https://oathanrex.github.io/chromatic-laboratory/">OKLCH System</a>
+        <a href="https://oathanrex.github.io/pro-color-extractor/">Palette Extractor</a>
+        <a href="https://oathanrex.github.io/css-studio-pro/">CSS Gradient Studio</a>
+      </div>
+    </nav>
 
-		<div id="header">
+    <header class="hero">
+      <h1>HEX to RGBA &amp; RGBA to HEX Color Converter</h1>
+      <p class="lead">Bidirectional CSS color calculator. Type a 3, 4, 6, or 8-digit HEX code, CSS named color, or any <code>rgba()</code> / <code>rgb()</code> string to convert formats in real time inside your browser.</p>
+    </header>
 
-			<!-- h1 -->
-			<a class="back" href="http://www.oathanrex.blogspot.com/">&laquo; Back to Oathan Rex</a>
-			<h1>Oathan Rex&lsquo;s HEX 2 RGBA Color Calculator <span class="version">ver 1.3</span></h1>
-			<p>Let&lsquo;s you convert color value in <strong>HEX</strong> to <strong>RGBA</strong> and <strong>RGB</strong>, prepared for inclusion in <em>CSS styles</em>.</p>
-		</div>
+    <div class="grid">
+      <section class="card" aria-label="Color Inputs">
+        <label for="hexInput">HEX or CSS Color Input (#RGB, #RRGGBB, #RRGGBBAA, or name)</label>
+        <div class="row">
+          <input id="hexInput" type="text" value="#10b981" spellcheck="false" autocomplete="off" />
+          <input id="nativePicker" type="color" value="#10b981" aria-label="Visual color picker" style="width:46px;height:40px;padding:2px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer" />
+        </div>
 
-		<div class="sps">
-	<!-- hex2rgba top ad -->
-	
-	<!-- end of hex2rgba top ad -->
-</div>
-		<div id="content">
+        <div class="presets" aria-label="Sample color presets">
+          <button type="button" class="chip" data-color="#10b981">#10b981</button>
+          <button type="button" class="chip" data-color="#f00">#f00</button>
+          <button type="button" class="chip" data-color="#6366f1cc">#6366f1cc</button>
+          <button type="button" class="chip" data-color="rgba(15, 23, 42, 0.8)">rgba(15,23,42,0.8)</button>
+          <button type="button" class="chip" data-color="rebeccapurple">rebeccapurple</button>
+        </div>
 
-			<div id="additionalContent">
-				<h2>Like what I do? Check my other tools &amp;&nbsp;scripts:</h2>
-				<a href="https://oathanrex.github.io/jsPacker" class="promoted_item">
-					<h3><span class="tag">jsPacker</span> A JavaScript Compressor.</h3>
-					<p>
-						Packed scripts should successfully unpack on all browsers that support JavaScript. Only basic JavaScript functionality is used to decode the packed script.
+        <label for="rgbaInput" style="margin-top:1rem;">Reverse: Paste RGB / RGBA string (<code>rgba(r, g, b, a)</code> or <code>rgb(r g b / %)</code>)</label>
+        <input id="rgbaInput" type="text" value="rgba(16, 185, 129, 0.85)" spellcheck="false" autocomplete="off" />
 
-Some browsers may not support the packer itself. The web interface requires DOM support. Legacy browsers will display a disabled interface.
-						<br>Check it out &rarr;
-					</p>
-				</a>
-				<!-- <a href=" ?ref=OathanRex" class="promoted_item"> -->
-				<a href="https://oathanrex.github.io/jsUnpacker/" class="promoted_item">
-					<h3><span class="tag">jsUnpacker</span> JavaScript Deobfuscator and Unpacker</h3>
-					<p>
-						Online JavaScript decoder. Supported sojson v4/Premium/v5 and more (No longer update).
-						<br>Have a look &rarr;
-					</p>
-				</a>
-<!--
-				
- -->
-				<p class="connect">Email <strong>Us</strong>: <a href="mailto:oathanrex@gmail.com">Send email</a></p>
+        <div class="slider-wrap">
+          <div class="row" style="justify-content:space-between;">
+            <label for="alphaRange" style="margin:0;">Opacity (Alpha)</label>
+            <span id="alphaLabel" style="font-family:ui-monospace,monospace;font-size:0.85rem;">85% (0.85)</span>
+          </div>
+          <input id="alphaRange" type="range" min="0" max="100" value="85" />
+        </div>
 
-				<h2>You might also like:</h2>
+        <div class="channels">
+          <div><label for="rIn">R</label><input id="rIn" type="number" min="0" max="255" value="16" /></div>
+          <div><label for="gIn">G</label><input id="gIn" type="number" min="0" max="255" value="185" /></div>
+          <div><label for="bIn">B</label><input id="bIn" type="number" min="0" max="255" value="129" /></div>
+          <div><label for="aIn">A</label><input id="aIn" type="number" min="0" max="1" step="0.01" value="0.85" /></div>
+        </div>
+        <div id="errMsg" class="error-msg" role="status" aria-live="polite"></div>
+      </section>
 
-				<!-- hex2rgba side ad -->
-				
-				<!-- end of hex2rgba side ad -->
+      <section class="card" aria-label="Live Preview and CSS Outputs">
+        <div class="swatch-box">
+          <div id="swatchFill" class="swatch-fill" style="background:rgba(16, 185, 129, 0.85);">
+            <span class="swatch-meta" id="swatchHexLabel">#10B981D9</span>
+            <span class="swatch-meta" id="swatchContrastNote">Preview on dark checkerboard</span>
+          </div>
+        </div>
 
-			</div>
+        <div class="contrast-bar" id="contrastBar">
+          <span class="pill" id="wcagWhite">vs #FFFFFF: --</span>
+          <span class="pill" id="wcagBlack">vs #000000: --</span>
+        </div>
 
-			<div id="mainContent">
-				<noscript>
-					<p class="error">This calculator is built in JavaScript. Turn it on mate.</p>
-				</noscript>
+        <div class="outputs">
+          <div class="out-row"><span class="out-tag">RGBA</span><code class="out-val" id="outRgba">rgba(16, 185, 129, 0.85)</code><button type="button" class="copy-btn" data-target="outRgba">Copy</button></div>
+          <div class="out-row"><span class="out-tag">CSS 4</span><code class="out-val" id="outCss4">rgb(16 185 129 / 85%)</code><button type="button" class="copy-btn" data-target="outCss4">Copy</button></div>
+          <div class="out-row"><span class="out-tag">HEX 6</span><code class="out-val" id="outHex6">#10b981</code><button type="button" class="copy-btn" data-target="outHex6">Copy</button></div>
+          <div class="out-row"><span class="out-tag">HEX 8</span><code class="out-val" id="outHex8">#10b981d9</code><button type="button" class="copy-btn" data-target="outHex8">Copy</button></div>
+          <div class="out-row"><span class="out-tag">HSLA</span><code class="out-val" id="outHsla">hsla(160, 84%, 39%, 0.85)</code><button type="button" class="copy-btn" data-target="outHsla">Copy</button></div>
+        </div>
+      </section>
+    </div>
 
-				<form>
-					<fieldset>
-						<legend>Convert your color:</legend>
-						<ol class="fieldsList column1">
-							<li>
-								<label for="f_hex_value">HEX value (e.g. <a href="#" class="setColor">#f00</a>, <a href="#" class="setColor">#812dd3</a>, <a href="#" class="setColor">ba3</a>, <a href="#" class="setColor">F924A4</a>, <a href="#" class="setColor">red</a>)</label>
-							</li>
-							<li>
-								<input type="text" name="f_hex_value" value="" id="f_hex_value">
-							</li>
-							<li>
-								<p>Opacity: <input type="text" class="opacity" id="opacity"> %</p>
-								<div id="slider"></div>
-							</li>
-							<li class="buttons">
-								<button class="css3button blue" id="calculate"><span>&raquo;</span> HEX 2 RGB(A) <span>&raquo;</span></button>
-							</li>
-						</ol>
-						<ol class="fieldsList column2">
-							<li>
-								<label for="f_r">RGB color values</label>
-							</li>
-							<li>
-								<label>R
-								<input type="text" name="f_r" value="" id="f_r" class="separate">
-								</label>
-								<label>G
-								<input type="text" name="f_g" value="" id="f_g" class="separate">
-								</label>
-								<label>B
-								<input type="text" name="f_b" value="" id="f_b" class="separate">
-								</label>
-							</li>
-							<li>
-								<label for="f_rgb_for_css" id="f_rgb_for_css_label">RGB for CSS</label>
-							</li>
-							<li id="liRGB">
-								<input type="text" name="f_rgb_for_css" value="" id="f_rgb_for_css">
-							</li>
-							<li>
-								<label for="f_rgba_for_css" id="f_rgba_for_css_label">RGBA for CSS</label>
-							</li>
-							<li id="liRGBA">
-								<input type="text" name="f_rgba_for_css" value="" id="f_rgba_for_css">
-							</li>
-						</ol>
-					</fieldset>
-				</form>
+    <section class="docs">
+      <h2>How Bidirectional HEX, HEXA, and RGBA Conversion Works</h2>
+      <p>Six-digit hexadecimal color codes encode Red, Green, and Blue intensity from <code>00</code> (0) to <code>FF</code> (255). Adding a fourth byte creates an 8-digit HEXA string (<code>#RRGGBBAA</code>) where the final pair represents alpha transparency. For example, <code>#10b981</code> at 85% opacity becomes <code>rgba(16, 185, 129, 0.85)</code> in classic CSS or <code>#10b981d9</code> in 8-digit hex.</p>
+      <p>Need perceptually uniform color scales or multi-stop gradients? Open <a href="https://oathanrex.github.io/chromatic-laboratory/">Chromatic Laboratory</a> for OKLCH design tokens or <a href="https://oathanrex.github.io/css-studio-pro/">CSS Studio Pro</a> for harmony wheels and box shadows.</p>
 
-				<div class="additionalInfo">
-					<h2>Short info</h2>
-					<p>This CSS3 calculator was built for lazy people like myself. There are many great <strong>HEX to RGB color converters</strong> out there, but usually they give you result in three separate fields (R, G &amp; B), which is annoying because 99% of times when I need an RGB value from HEX, I need to paste it to some CSS rule. So why copy/paste from three fields, when you can have it in one field - nicely baked for CSS inclusion.</p>
-					<h2>What&lsquo;s new?</h2>
-					<dl>
-						<dt>1.3.0 <small><em>(2014/07/31)</em></small></dt>
-						<dd>Added an input field for the opacity, for people who don't like to work with sliders.</dd>
-						<dd>Main HEX input is now autofocused when you enter the page.</dd>
-						<dd>Sample HEX and HTML colors in HEX input label can now be clicked to autofill the input.</dd>
-						<dt>1.2.0 <small><em>(2013/11/27)</em></small></dt>
-						<dd>You can now copy converted color values from the form fields, straight to the clipboard, with one click (Flash required).</dd>
-						<dt>1.1.0 <small><em>(2012/06/20)</em></small></dt>
-						<dd>Added support for HTML color names (aqua, magenta, linen, black, etc.). Now you can type in red in five different ways: #ff0000, ff0000, #f00, f00 or just plain <em>red</em></dd>
-						<dd>You can invoke conversion by submitting the form (hitting <key>enter</key>), no need to hit that big green submit button&hellip; unless you like it!</dd>
-						<dd>Clicking on RGB &amp; RGBA result fields will instantly select the whole result for you, so you just insta-copy the whole thing. You can now save a bizilion clicks per day!</dd>
-						<dt>1.0.0 <small><em>(2010/08/20)</em></small></dt>
-						<dd>Initial release</dd>
-					</dl>
-				</div>
-			</div>
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How do I convert RGBA back to 6-digit or 8-digit HEX?</summary>
+        <p>Paste any <code>rgba(r, g, b, a)</code> or <code>rgb(r g b / a%)</code> string into the reverse input field. Each integer channel is formatted to a padded two-character hex byte, while opacity maps to the final byte in the HEX 8 output.</p>
+      </details>
+      <details>
+        <summary>Can I type shorthand 3-digit hex or CSS named colors?</summary>
+        <p>Yes. Shorthand codes like <code>#f00</code>, 4-digit alpha codes like <code>#f008</code>, and standard CSS named colors such as <code>rebeccapurple</code> or <code>coral</code> parse automatically.</p>
+      </details>
+      <details>
+        <summary>Does this tool calculate WCAG contrast with transparency?</summary>
+        <p>Yes. Semi-transparent colors are composited over white (<code>#FFFFFF</code>) and black (<code>#000000</code>) first, and then relative luminance ratios are reported right above the copy outputs.</p>
+      </details>
+    </section>
 
-		<!-- footer -->
-		<div class="footer">
-			<p class="copyright">&copy; Oathan Rex 2010 - 2021. All rights reserved.</p>
-		</div>
-		</div>
-	</div>
-	
-	<script type="text/javascript" src="js/jquery-1.4.2.min.js" charset="utf-8"></script>
-	<script type="text/javascript" src="js/jquery-ui-1.8.4.custom.min.js" charset="utf-8"></script>
-	<script type="text/javascript" src="js/jquery.zclip.js" charset="utf-8"></script>
-	<script type="text/javascript" src="js/swfobject.js" charset="utf-8"></script>
-	<script type="text/javascript" src="js/main.js" charset="utf-8"></script>
-
+    <footer>
+      <span>100% Client-Side • Zero Uploads • No Legacy Flash Dependencies</span>
+      <span>Part of <a href="https://oathanrex.github.io/">oathanrex.github.io</a> • <a href="https://github.com/oathanrex/hex2rgba">Source on GitHub</a></span>
+    </footer>
+  </div>
+  <script src="js/app.js"></script>
 </body>
-
-
 </html>

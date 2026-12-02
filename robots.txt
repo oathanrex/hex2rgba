@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oathanrex.github.io/hex2rgba/sitemap.xml
