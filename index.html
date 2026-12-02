@@ -119,6 +119,19 @@
       border: 1px solid var(--border); background: var(--surface-2);
       color: var(--fg); font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.95rem;
     }
+    .color-ring-picker {
+      position: relative; width: 42px; height: 42px; flex-shrink: 0;
+      border-radius: 9999px; border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.28), 0 4px 12px rgba(0, 0, 0, 0.35);
+      cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease;
+      overflow: hidden; background: #10b981;
+    }
+    .color-ring-picker:hover { transform: scale(1.08); }
+    .color-ring-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .color-ring-picker input[type="color"] {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer; border: 0; padding: 0;
+    }
     input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
     .row { display: flex; gap: 0.6rem; align-items: center; }
     .channels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.9rem; }
@@ -193,7 +206,9 @@
         <label for="hexInput">HEX or CSS Color Input (#RGB, #RRGGBB, #RRGGBBAA, or name)</label>
         <div class="row">
           <input id="hexInput" type="text" value="#10b981" spellcheck="false" autocomplete="off" />
-          <input id="nativePicker" type="color" value="#10b981" aria-label="Visual color picker" style="width:46px;height:40px;padding:2px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);cursor:pointer" />
+          <label id="pickerRing" class="color-ring-picker" title="Open visual color wheel">
+            <input id="nativePicker" type="color" value="#10b981" aria-label="Visual color picker" />
+          </label>
         </div>
 
         <div class="presets" aria-label="Sample color presets">
@@ -268,8 +283,8 @@
     </section>
 
     <footer>
-      <span>100% Client-Side • Zero Uploads • No Legacy Flash Dependencies</span>
-      <span>Part of <a href="https://oathanrex.github.io/">oathanrex.github.io</a> • <a href="https://github.com/oathanrex/hex2rgba">Source on GitHub</a></span>
+      <span>100% Client-Side • Zero Uploads • Zero Tracking</span>
+      <span>Part of <a href="https://oathanrex.github.io/">Oathan Rex Tools</a> • <a href="https://oathanrex.github.io/projects.html">All Products</a></span>
     </footer>
   </div>
   <script src="js/app.js"></script>

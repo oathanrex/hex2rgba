@@ -2,6 +2,7 @@
   const hexInput = document.getElementById('hexInput');
   const rgbaInput = document.getElementById('rgbaInput');
   const nativePicker = document.getElementById('nativePicker');
+  const pickerRing = document.getElementById('pickerRing');
   const alphaRange = document.getElementById('alphaRange');
   const alphaLabel = document.getElementById('alphaLabel');
   const rIn = document.getElementById('rIn');
@@ -136,6 +137,7 @@
     if (source !== 'hex') hexInput.value = hex6;
     if (source !== 'rgba') rgbaInput.value = rgbaStr;
     if (source !== 'picker') nativePicker.value = hex6;
+    if (pickerRing) pickerRing.style.background = hex6;
     if (source !== 'channels') {
       rIn.value = r;
       gIn.value = g;
